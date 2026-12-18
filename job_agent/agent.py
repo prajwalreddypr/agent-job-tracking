@@ -1,0 +1,41 @@
+from __future__ import annotations
+
+from typing import Optional
+
+from .models import Job, JobStatus
+from .providers import JobProvider
+from .storage import JsonJobStore
+
+
+class JobSearchAgent:
+    def __init__(self, provider: JobProvider, store: JsonJobStore) -> None:
+        self.provider = provider
+        self.store = store
+
+    def search_and_save(self, query: str, location: Optional[str] = None) -> list[Job]:
+        found = self.provider.search(query, location)
+        tracked = {job.id: job for job in self.store.load()}
+        for job in found:
+            tracked.setdefault(job.id, job)
+        self.store.save(list(tracked.values()))
+        return found
+
+    def list_jobs(self, status: Optional[JobStatus] = None) -> list[Job]:
+        jobs = self.store.load()
+        return [job for job in jobs if status is None or job.status == status]
+
+    def update_job(
+        self,
+        job_id: str,
+        status: JobStatus,
+        notes: Optional[str] = None,
+    ) -> Job:
+        jobs = self.store.load()
+        for job in jobs:
+            if job.id == job_id:
+                job.status = status
+                if notes is not None:
+                    job.notes = notes
+                self.store.save(jobs)
+                return job
+        raise ValueError(f"Job not found: {job_id}")

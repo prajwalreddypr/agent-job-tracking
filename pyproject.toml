@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "job-search-agent-template"
+version = "0.1.0"
+description = "A basic template for a job search and tracking agent"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+job-agent = "job_agent.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["job_agent*"]

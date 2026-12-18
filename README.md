@@ -1,0 +1,67 @@
+# Job Search Agent Template
+
+A small, dependency-free Python starter for building a job search and tracking agent.
+
+The template already supports:
+
+- searching a demo job provider with keyword and location filters;
+- saving results to a local JSON store;
+- deduplicating jobs by ID;
+- listing tracked jobs by status;
+- updating application status and notes;
+- swapping in a real job-board API through a provider interface.
+
+## Requirements
+
+- Python 3.9+
+
+## Quick start
+
+```bash
+python -m job_agent search --query "python developer" --location Remote
+python -m job_agent list
+python -m job_agent update demo-001 --status applied --notes "Applied on company site"
+python -m job_agent list --status applied
+```
+
+Data is written to `data/jobs.json`. That file is ignored by Git.
+
+## Run tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Project layout
+
+```text
+job_agent/
+  __main__.py       CLI entry point
+  agent.py          search and tracking orchestration
+  models.py         job and status models
+  providers.py      provider interface and demo provider
+  storage.py        JSON persistence
+tests/              unit tests
+data/               local runtime data
+```
+
+## Add a real job provider
+
+Implement the `JobProvider` protocol in `job_agent/providers.py`:
+
+```python
+class MyJobProvider:
+    def search(self, query: str, location: str | None = None) -> list[Job]:
+        # Call an API, normalize its response, and return Job objects.
+        ...
+```
+
+Then replace `DemoJobProvider()` in `job_agent/__main__.py`. Keep API keys in environment variables or a local `.env` file; never commit them.
+
+## Suggested next steps
+
+1. Connect a job API or approved scraper.
+2. Add ranking based on skills, salary, and preferences.
+3. Add an LLM adapter for summaries and personalized match explanations.
+4. Add notifications and a scheduler.
+5. Replace JSON storage with SQLite or PostgreSQL when needed.

@@ -1,0 +1,42 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from job_agent.agent import JobSearchAgent
+from job_agent.models import JobStatus
+from job_agent.providers import DemoJobProvider
+from job_agent.storage import JsonJobStore
+
+
+class JobSearchAgentTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temp_dir = tempfile.TemporaryDirectory()
+        store = JsonJobStore(Path(self.temp_dir.name) / "jobs.json")
+        self.agent = JobSearchAgent(DemoJobProvider(), store)
+
+    def tearDown(self) -> None:
+        self.temp_dir.cleanup()
+
+    def test_search_saves_and_deduplicates_jobs(self) -> None:
+        first = self.agent.search_and_save("python developer", "remote")
+        second = self.agent.search_and_save("python developer", "remote")
+
+        self.assertEqual(1, len(first))
+        self.assertEqual(1, len(second))
+        self.assertEqual(1, len(self.agent.list_jobs()))
+
+    def test_update_changes_status_and_notes(self) -> None:
+        self.agent.search_and_save("AI Engineer")
+
+        updated = self.agent.update_job(
+            "demo-002", JobStatus.APPLIED, "Applied today"
+        )
+
+        self.assertEqual(JobStatus.APPLIED, updated.status)
+        self.assertEqual("Applied today", updated.notes)
+        self.assertEqual(1, len(self.agent.list_jobs(JobStatus.APPLIED)))
+
+
+if __name__ == "__main__":
+    unittest.main()
+

@@ -1,0 +1,60 @@
+from __future__ import annotations
+
+import argparse
+
+from .agent import JobSearchAgent
+from .models import Job, JobStatus
+from .providers import DemoJobProvider
+from .storage import JsonJobStore
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Search for and track jobs")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    search = commands.add_parser("search", help="Search and save matching jobs")
+    search.add_argument("--query", required=True, help="Keywords to search for")
+    search.add_argument("--location", help="Optional location filter")
+
+    list_command = commands.add_parser("list", help="List tracked jobs")
+    list_command.add_argument("--status", choices=[item.value for item in JobStatus])
+
+    update = commands.add_parser("update", help="Update a tracked job")
+    update.add_argument("job_id")
+    update.add_argument("--status", required=True, choices=[item.value for item in JobStatus])
+    update.add_argument("--notes")
+    return parser
+
+
+def print_jobs(jobs: list[Job]) -> None:
+    if not jobs:
+        print("No jobs found.")
+        return
+    for job in jobs:
+        print(f"[{job.status.value}] {job.id}: {job.title} at {job.company}")
+        print(f"  {job.location} | {job.url}")
+        if job.notes:
+            print(f"  Notes: {job.notes}")
+
+
+def main() -> None:
+    args = build_parser().parse_args()
+    agent = JobSearchAgent(DemoJobProvider(), JsonJobStore())
+
+    try:
+        if args.command == "search":
+            jobs = agent.search_and_save(args.query, args.location)
+            print_jobs(jobs)
+        elif args.command == "list":
+            status = JobStatus(args.status) if args.status else None
+            print_jobs(agent.list_jobs(status))
+        elif args.command == "update":
+            job = agent.update_job(args.job_id, JobStatus(args.status), args.notes)
+            print_jobs([job])
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
+
+
+if __name__ == "__main__":
+    main()
+
