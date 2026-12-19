@@ -36,7 +36,14 @@ class JobSearchAgentTests(unittest.TestCase):
         self.assertEqual("Applied today", updated.notes)
         self.assertEqual(1, len(self.agent.list_jobs(JobStatus.APPLIED)))
 
+    def test_remove_deletes_tracked_job(self) -> None:
+        self.agent.search_and_save("Python Developer")
+
+        removed = self.agent.remove_job("demo-001")
+
+        self.assertEqual("demo-001", removed.id)
+        self.assertEqual([], self.agent.list_jobs())
+
 
 if __name__ == "__main__":
     unittest.main()
-
