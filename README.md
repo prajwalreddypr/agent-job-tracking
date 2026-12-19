@@ -10,6 +10,7 @@ The template already supports:
 - listing tracked jobs by status;
 - updating application status and notes;
 - removing jobs that are no longer relevant;
+- exporting tracked jobs to CSV;
 - swapping in a real job-board API through a provider interface.
 
 ## Requirements
@@ -24,6 +25,7 @@ python -m job_agent list
 python -m job_agent update demo-001 --status applied --notes "Applied on company site"
 python -m job_agent list --status applied
 python -m job_agent remove demo-001
+python -m job_agent export --output jobs.csv
 ```
 
 Data is written to `data/jobs.json`. That file is ignored by Git.
