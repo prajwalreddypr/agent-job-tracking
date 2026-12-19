@@ -23,6 +23,9 @@ def build_parser() -> argparse.ArgumentParser:
     update.add_argument("job_id")
     update.add_argument("--status", required=True, choices=[item.value for item in JobStatus])
     update.add_argument("--notes")
+
+    remove = commands.add_parser("remove", help="Remove a tracked job")
+    remove.add_argument("job_id")
     return parser
 
 
@@ -51,10 +54,12 @@ def main() -> None:
         elif args.command == "update":
             job = agent.update_job(args.job_id, JobStatus(args.status), args.notes)
             print_jobs([job])
+        elif args.command == "remove":
+            job = agent.remove_job(args.job_id)
+            print(f"Removed {job.id}: {job.title}")
     except ValueError as error:
         raise SystemExit(str(error)) from error
 
 
 if __name__ == "__main__":
     main()
-

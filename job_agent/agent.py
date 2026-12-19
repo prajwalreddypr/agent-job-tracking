@@ -39,3 +39,12 @@ class JobSearchAgent:
                 self.store.save(jobs)
                 return job
         raise ValueError(f"Job not found: {job_id}")
+
+    def remove_job(self, job_id: str) -> Job:
+        jobs = self.store.load()
+        for job in jobs:
+            if job.id == job_id:
+                jobs.remove(job)
+                self.store.save(jobs)
+                return job
+        raise ValueError(f"Job not found: {job_id}")
