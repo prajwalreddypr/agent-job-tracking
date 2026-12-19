@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import csv
+from pathlib import Path
 from typing import Optional
 
 from .models import Job, JobStatus
@@ -48,3 +50,13 @@ class JobSearchAgent:
                 self.store.save(jobs)
                 return job
         raise ValueError(f"Job not found: {job_id}")
+
+    def export_csv(self, path: str = "jobs.csv") -> Path:
+        output = Path(path)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        jobs = self.store.load()
+        with output.open("w", newline="", encoding="utf-8") as file:
+            writer = csv.DictWriter(file, fieldnames=Job.__dataclass_fields__.keys())
+            writer.writeheader()
+            writer.writerows(job.to_dict() for job in jobs)
+        return output
