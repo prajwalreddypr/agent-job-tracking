@@ -70,6 +70,15 @@ class JobSearchAgentTests(unittest.TestCase):
         self.assertEqual("demo-002", args.job_id)
         self.assertEqual("high", args.level)
 
+    def test_list_can_sort_high_priority_first(self) -> None:
+        self.agent.search_and_save("")
+        self.agent.update_priority("demo-003", JobPriority.HIGH)
+        self.agent.update_priority("demo-001", JobPriority.LOW)
+
+        jobs = self.agent.list_jobs(sort_priority=True)
+
+        self.assertEqual(["demo-003", "demo-002", "demo-001"], [job.id for job in jobs])
+
     def test_job_can_be_marked_withdrawn(self) -> None:
         self.agent.search_and_save("Python Developer")
 

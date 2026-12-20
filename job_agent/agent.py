@@ -29,9 +29,17 @@ class JobSearchAgent:
         self.store.save(list(tracked.values()))
         return found
 
-    def list_jobs(self, status: Optional[JobStatus] = None) -> list[Job]:
+    def list_jobs(
+        self,
+        status: Optional[JobStatus] = None,
+        sort_priority: bool = False,
+    ) -> list[Job]:
         jobs = self.store.load()
-        return [job for job in jobs if status is None or job.status == status]
+        jobs = [job for job in jobs if status is None or job.status == status]
+        if sort_priority:
+            rank = {JobPriority.HIGH: 0, JobPriority.MEDIUM: 1, JobPriority.LOW: 2}
+            jobs.sort(key=lambda job: rank[job.priority])
+        return jobs
 
     def status_summary(self) -> dict[str, int]:
         summary = {status.value: 0 for status in JobStatus}
