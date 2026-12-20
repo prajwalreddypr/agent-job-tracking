@@ -12,6 +12,7 @@ class JobStatus(str, Enum):
     INTERVIEW = "interview"
     OFFER = "offer"
     REJECTED = "rejected"
+    WITHDRAWN = "withdrawn"
 
 
 @dataclass

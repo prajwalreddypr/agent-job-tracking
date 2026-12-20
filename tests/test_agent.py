@@ -37,6 +37,13 @@ class JobSearchAgentTests(unittest.TestCase):
         self.assertEqual("Applied today", updated.notes)
         self.assertEqual(1, len(self.agent.list_jobs(JobStatus.APPLIED)))
 
+    def test_job_can_be_marked_withdrawn(self) -> None:
+        self.agent.search_and_save("Python Developer")
+
+        updated = self.agent.update_job("demo-001", JobStatus.WITHDRAWN)
+
+        self.assertEqual(JobStatus.WITHDRAWN, updated.status)
+
     def test_remove_deletes_tracked_job(self) -> None:
         self.agent.search_and_save("Python Developer")
 
