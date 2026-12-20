@@ -9,6 +9,7 @@ The template already supports:
 - deduplicating jobs by ID;
 - listing tracked jobs by status;
 - updating application status and notes;
+- assigning and sorting jobs by priority;
 - removing jobs that are no longer relevant;
 - exporting tracked jobs to CSV;
 - swapping in a real job-board API through a provider interface.
@@ -23,6 +24,8 @@ The template already supports:
 python -m job_agent search --query "python developer" --location Remote --limit 5
 python -m job_agent list
 python -m job_agent update demo-001 --status applied --notes "Applied on company site"
+python -m job_agent priority demo-001 --level high
+python -m job_agent list --sort-priority
 python -m job_agent list --status applied
 python -m job_agent summary
 python -m job_agent update demo-001 --status withdrawn
@@ -30,6 +33,9 @@ python -m job_agent remove demo-001
 python -m job_agent export --output jobs.csv
 python -m job_agent export --status applied --output applied-jobs.csv
 ```
+
+Priorities default to `medium` and can be changed to `low`, `medium`, or `high`.
+CSV exports include the priority column.
 
 Data is written to `data/jobs.json`. That file is ignored by Git.
 
