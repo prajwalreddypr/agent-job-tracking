@@ -15,6 +15,12 @@ class JobStatus(str, Enum):
     WITHDRAWN = "withdrawn"
 
 
+class JobPriority(str, Enum):
+    LOW = "low"
+    MEDIUM = "medium"
+    HIGH = "high"
+
+
 @dataclass
 class Job:
     id: str
@@ -24,6 +30,7 @@ class Job:
     url: str
     description: str = ""
     status: JobStatus = JobStatus.SAVED
+    priority: JobPriority = JobPriority.MEDIUM
     notes: str = ""
     created_at: str = field(
         default_factory=lambda: datetime.now(timezone.utc).isoformat()
@@ -32,10 +39,14 @@ class Job:
     def to_dict(self) -> dict[str, Any]:
         result = asdict(self)
         result["status"] = self.status.value
+        result["priority"] = self.priority.value
         return result
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "Job":
         values = data.copy()
         values["status"] = JobStatus(values.get("status", JobStatus.SAVED.value))
+        values["priority"] = JobPriority(
+            values.get("priority", JobPriority.MEDIUM.value)
+        )
         return cls(**values)

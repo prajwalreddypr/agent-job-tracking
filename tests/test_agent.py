@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from job_agent.agent import JobSearchAgent
-from job_agent.models import JobStatus
+from job_agent.models import Job, JobPriority, JobStatus
 from job_agent.providers import DemoJobProvider
 from job_agent.storage import JsonJobStore
 
@@ -17,6 +17,16 @@ class JobSearchAgentTests(unittest.TestCase):
 
     def tearDown(self) -> None:
         self.temp_dir.cleanup()
+
+    def test_job_priority_round_trips_through_dictionary(self) -> None:
+        job = Job.from_dict({
+            "id": "one", "title": "Engineer", "company": "Example",
+            "location": "Remote", "url": "https://example.com",
+            "priority": "high",
+        })
+
+        self.assertEqual(JobPriority.HIGH, job.priority)
+        self.assertEqual("high", job.to_dict()["priority"])
 
     def test_search_saves_and_deduplicates_jobs(self) -> None:
         first = self.agent.search_and_save("python developer", "remote")
