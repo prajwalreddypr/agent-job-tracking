@@ -50,6 +50,15 @@ class JobSearchAgentTests(unittest.TestCase):
 
         self.assertEqual(JobStatus.WITHDRAWN, updated.status)
 
+    def test_summary_counts_jobs_by_status(self) -> None:
+        self.agent.search_and_save("AI Engineer")
+        self.agent.update_job("demo-002", JobStatus.APPLIED)
+
+        summary = self.agent.status_summary()
+
+        self.assertEqual(1, summary["applied"])
+        self.assertEqual(0, summary["saved"])
+
     def test_remove_deletes_tracked_job(self) -> None:
         self.agent.search_and_save("Python Developer")
 

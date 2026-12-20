@@ -20,6 +20,8 @@ def build_parser() -> argparse.ArgumentParser:
     list_command = commands.add_parser("list", help="List tracked jobs")
     list_command.add_argument("--status", choices=[item.value for item in JobStatus])
 
+    commands.add_parser("summary", help="Count jobs by status")
+
     update = commands.add_parser("update", help="Update a tracked job")
     update.add_argument("job_id")
     update.add_argument("--status", required=True, choices=[item.value for item in JobStatus])
@@ -55,6 +57,9 @@ def main() -> None:
         elif args.command == "list":
             status = JobStatus(args.status) if args.status else None
             print_jobs(agent.list_jobs(status))
+        elif args.command == "summary":
+            for status, count in agent.status_summary().items():
+                print(f"{status}: {count}")
         elif args.command == "update":
             job = agent.update_job(args.job_id, JobStatus(args.status), args.notes)
             print_jobs([job])

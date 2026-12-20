@@ -33,6 +33,12 @@ class JobSearchAgent:
         jobs = self.store.load()
         return [job for job in jobs if status is None or job.status == status]
 
+    def status_summary(self) -> dict[str, int]:
+        summary = {status.value: 0 for status in JobStatus}
+        for job in self.store.load():
+            summary[job.status.value] += 1
+        return summary
+
     def update_job(
         self,
         job_id: str,
