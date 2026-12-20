@@ -53,6 +53,14 @@ class JobSearchAgentTests(unittest.TestCase):
         self.assertEqual("Applied today", updated.notes)
         self.assertEqual(1, len(self.agent.list_jobs(JobStatus.APPLIED)))
 
+    def test_update_priority_persists_change(self) -> None:
+        self.agent.search_and_save("AI Engineer")
+
+        updated = self.agent.update_priority("demo-002", JobPriority.HIGH)
+
+        self.assertEqual(JobPriority.HIGH, updated.priority)
+        self.assertEqual(JobPriority.HIGH, self.agent.list_jobs()[0].priority)
+
     def test_job_can_be_marked_withdrawn(self) -> None:
         self.agent.search_and_save("Python Developer")
 

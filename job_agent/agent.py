@@ -4,7 +4,7 @@ import csv
 from pathlib import Path
 from typing import Optional
 
-from .models import Job, JobStatus
+from .models import Job, JobPriority, JobStatus
 from .providers import JobProvider
 from .storage import JsonJobStore
 
@@ -51,6 +51,15 @@ class JobSearchAgent:
                 job.status = status
                 if notes is not None:
                     job.notes = notes
+                self.store.save(jobs)
+                return job
+        raise ValueError(f"Job not found: {job_id}")
+
+    def update_priority(self, job_id: str, priority: JobPriority) -> Job:
+        jobs = self.store.load()
+        for job in jobs:
+            if job.id == job_id:
+                job.priority = priority
                 self.store.save(jobs)
                 return job
         raise ValueError(f"Job not found: {job_id}")
