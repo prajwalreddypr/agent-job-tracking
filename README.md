@@ -20,12 +20,15 @@ The template already supports:
 ## Quick start
 
 ```bash
-python -m job_agent search --query "python developer" --location Remote
+python -m job_agent search --query "python developer" --location Remote --limit 5
 python -m job_agent list
 python -m job_agent update demo-001 --status applied --notes "Applied on company site"
 python -m job_agent list --status applied
+python -m job_agent summary
+python -m job_agent update demo-001 --status withdrawn
 python -m job_agent remove demo-001
 python -m job_agent export --output jobs.csv
+python -m job_agent export --status applied --output applied-jobs.csv
 ```
 
 Data is written to `data/jobs.json`. That file is ignored by Git.
