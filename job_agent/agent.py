@@ -14,8 +14,15 @@ class JobSearchAgent:
         self.provider = provider
         self.store = store
 
-    def search_and_save(self, query: str, location: Optional[str] = None) -> list[Job]:
+    def search_and_save(
+        self,
+        query: str,
+        location: Optional[str] = None,
+        limit: Optional[int] = None,
+    ) -> list[Job]:
         found = self.provider.search(query, location)
+        if limit is not None:
+            found = found[:limit]
         tracked = {job.id: job for job in self.store.load()}
         for job in found:
             tracked.setdefault(job.id, job)

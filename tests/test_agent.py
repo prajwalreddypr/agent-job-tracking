@@ -26,6 +26,12 @@ class JobSearchAgentTests(unittest.TestCase):
         self.assertEqual(1, len(second))
         self.assertEqual(1, len(self.agent.list_jobs()))
 
+    def test_search_can_limit_results(self) -> None:
+        found = self.agent.search_and_save("", limit=2)
+
+        self.assertEqual(2, len(found))
+        self.assertEqual(2, len(self.agent.list_jobs()))
+
     def test_update_changes_status_and_notes(self) -> None:
         self.agent.search_and_save("AI Engineer")
 

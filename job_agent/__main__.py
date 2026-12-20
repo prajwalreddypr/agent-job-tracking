@@ -15,6 +15,7 @@ def build_parser() -> argparse.ArgumentParser:
     search = commands.add_parser("search", help="Search and save matching jobs")
     search.add_argument("--query", required=True, help="Keywords to search for")
     search.add_argument("--location", help="Optional location filter")
+    search.add_argument("--limit", type=int, help="Maximum results to save")
 
     list_command = commands.add_parser("list", help="List tracked jobs")
     list_command.add_argument("--status", choices=[item.value for item in JobStatus])
@@ -49,7 +50,7 @@ def main() -> None:
 
     try:
         if args.command == "search":
-            jobs = agent.search_and_save(args.query, args.location)
+            jobs = agent.search_and_save(args.query, args.location, args.limit)
             print_jobs(jobs)
         elif args.command == "list":
             status = JobStatus(args.status) if args.status else None
