@@ -69,14 +69,17 @@ class JobSearchAgentTests(unittest.TestCase):
 
     def test_export_writes_jobs_to_csv(self) -> None:
         self.agent.search_and_save("AI Engineer")
+        self.agent.search_and_save("Frontend Developer")
+        self.agent.update_job("demo-002", JobStatus.APPLIED)
         output = Path(self.temp_dir.name) / "jobs.csv"
 
-        self.agent.export_csv(str(output))
+        self.agent.export_csv(str(output), JobStatus.APPLIED)
 
         with output.open(newline="", encoding="utf-8") as file:
             rows = list(csv.DictReader(file))
         self.assertEqual("demo-002", rows[0]["id"])
         self.assertEqual("AI Engineer", rows[0]["title"])
+        self.assertEqual(1, len(rows))
 
 
 if __name__ == "__main__":

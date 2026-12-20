@@ -64,10 +64,14 @@ class JobSearchAgent:
                 return job
         raise ValueError(f"Job not found: {job_id}")
 
-    def export_csv(self, path: str = "jobs.csv") -> Path:
+    def export_csv(
+        self,
+        path: str = "jobs.csv",
+        status: Optional[JobStatus] = None,
+    ) -> Path:
         output = Path(path)
         output.parent.mkdir(parents=True, exist_ok=True)
-        jobs = self.store.load()
+        jobs = self.list_jobs(status)
         with output.open("w", newline="", encoding="utf-8") as file:
             writer = csv.DictWriter(file, fieldnames=Job.__dataclass_fields__.keys())
             writer.writeheader()
