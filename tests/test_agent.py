@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from job_agent.__main__ import build_parser
 from job_agent.agent import JobSearchAgent
 from job_agent.models import Job, JobPriority, JobStatus
 from job_agent.providers import DemoJobProvider
@@ -60,6 +61,14 @@ class JobSearchAgentTests(unittest.TestCase):
 
         self.assertEqual(JobPriority.HIGH, updated.priority)
         self.assertEqual(JobPriority.HIGH, self.agent.list_jobs()[0].priority)
+
+    def test_priority_command_parses_level(self) -> None:
+        args = build_parser().parse_args([
+            "priority", "demo-002", "--level", "high"
+        ])
+
+        self.assertEqual("demo-002", args.job_id)
+        self.assertEqual("high", args.level)
 
     def test_job_can_be_marked_withdrawn(self) -> None:
         self.agent.search_and_save("Python Developer")

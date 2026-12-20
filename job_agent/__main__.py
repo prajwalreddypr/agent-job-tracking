@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 
 from .agent import JobSearchAgent
-from .models import Job, JobStatus
+from .models import Job, JobPriority, JobStatus
 from .providers import DemoJobProvider
 from .storage import JsonJobStore
 
@@ -26,6 +26,12 @@ def build_parser() -> argparse.ArgumentParser:
     update.add_argument("job_id")
     update.add_argument("--status", required=True, choices=[item.value for item in JobStatus])
     update.add_argument("--notes")
+
+    priority = commands.add_parser("priority", help="Set a job priority")
+    priority.add_argument("job_id")
+    priority.add_argument(
+        "--level", required=True, choices=[item.value for item in JobPriority]
+    )
 
     remove = commands.add_parser("remove", help="Remove a tracked job")
     remove.add_argument("job_id")
@@ -64,6 +70,9 @@ def main() -> None:
         elif args.command == "update":
             job = agent.update_job(args.job_id, JobStatus(args.status), args.notes)
             print_jobs([job])
+        elif args.command == "priority":
+            job = agent.update_priority(args.job_id, JobPriority(args.level))
+            print(f"Priority for {job.id}: {job.priority.value}")
         elif args.command == "remove":
             job = agent.remove_job(args.job_id)
             print(f"Removed {job.id}: {job.title}")
