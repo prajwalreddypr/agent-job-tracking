@@ -90,6 +90,14 @@ class JobSearchAgentTests(unittest.TestCase):
         self.assertEqual("demo-002", args.job_id)
         self.assertEqual("high", args.level)
 
+    def test_deadline_command_parses_date(self) -> None:
+        args = build_parser().parse_args([
+            "deadline", "demo-002", "--date", "2027-01-15"
+        ])
+
+        self.assertEqual("demo-002", args.job_id)
+        self.assertEqual("2027-01-15", args.date)
+
     def test_list_can_sort_high_priority_first(self) -> None:
         self.agent.search_and_save("")
         self.agent.update_priority("demo-003", JobPriority.HIGH)

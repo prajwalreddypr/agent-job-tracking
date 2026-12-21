@@ -34,6 +34,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--level", required=True, choices=[item.value for item in JobPriority]
     )
 
+    deadline = commands.add_parser("deadline", help="Set a job deadline")
+    deadline.add_argument("job_id")
+    deadline.add_argument("--date", required=True, help="Deadline in YYYY-MM-DD format")
+
     remove = commands.add_parser("remove", help="Remove a tracked job")
     remove.add_argument("job_id")
 
@@ -77,6 +81,9 @@ def main() -> None:
         elif args.command == "priority":
             job = agent.update_priority(args.job_id, JobPriority(args.level))
             print(f"Priority for {job.id}: {job.priority.value}")
+        elif args.command == "deadline":
+            job = agent.update_deadline(args.job_id, args.date)
+            print(f"Deadline for {job.id}: {job.deadline}")
         elif args.command == "remove":
             job = agent.remove_job(args.job_id)
             print(f"Removed {job.id}: {job.title}")
