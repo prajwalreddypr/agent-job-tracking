@@ -1,5 +1,6 @@
 import csv
 import tempfile
+from datetime import date
 import unittest
 from pathlib import Path
 
@@ -123,6 +124,16 @@ class JobSearchAgentTests(unittest.TestCase):
         jobs = self.agent.list_jobs(sort_deadline=True)
 
         self.assertEqual(["demo-003", "demo-001", "demo-002"], [job.id for job in jobs])
+
+    def test_overdue_jobs_uses_reference_date(self) -> None:
+        self.agent.search_and_save("AI Engineer")
+        self.agent.search_and_save("Frontend Developer")
+        self.agent.update_deadline("demo-002", "2027-01-15")
+        self.agent.update_deadline("demo-003", "2027-02-01")
+
+        jobs = self.agent.overdue_jobs(date(2027, 1, 20))
+
+        self.assertEqual(["demo-002"], [job.id for job in jobs])
 
     def test_job_can_be_marked_withdrawn(self) -> None:
         self.agent.search_and_save("Python Developer")

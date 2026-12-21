@@ -23,6 +23,7 @@ def build_parser() -> argparse.ArgumentParser:
     list_command.add_argument("--sort-deadline", action="store_true")
 
     commands.add_parser("summary", help="Count jobs by status")
+    commands.add_parser("overdue", help="List jobs past their deadline")
 
     update = commands.add_parser("update", help="Update a tracked job")
     update.add_argument("job_id")
@@ -80,6 +81,8 @@ def main() -> None:
         elif args.command == "summary":
             for status, count in agent.status_summary().items():
                 print(f"{status}: {count}")
+        elif args.command == "overdue":
+            print_jobs(agent.overdue_jobs())
         elif args.command == "update":
             job = agent.update_job(args.job_id, JobStatus(args.status), args.notes)
             print_jobs([job])

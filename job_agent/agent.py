@@ -51,6 +51,14 @@ class JobSearchAgent:
             summary[job.status.value] += 1
         return summary
 
+    def overdue_jobs(self, today: Optional[date] = None) -> list[Job]:
+        reference = today or date.today()
+        return [
+            job
+            for job in self.store.load()
+            if job.deadline and date.fromisoformat(job.deadline) < reference
+        ]
+
     def update_job(
         self,
         job_id: str,
