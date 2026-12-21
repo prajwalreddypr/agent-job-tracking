@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+from datetime import date
 from pathlib import Path
 from typing import Optional
 
@@ -68,6 +69,20 @@ class JobSearchAgent:
         for job in jobs:
             if job.id == job_id:
                 job.priority = priority
+                self.store.save(jobs)
+                return job
+        raise ValueError(f"Job not found: {job_id}")
+
+    def update_deadline(self, job_id: str, deadline: str) -> Job:
+        try:
+            date.fromisoformat(deadline)
+        except ValueError as error:
+            raise ValueError("Deadline must use YYYY-MM-DD format") from error
+
+        jobs = self.store.load()
+        for job in jobs:
+            if job.id == job_id:
+                job.deadline = deadline
                 self.store.save(jobs)
                 return job
         raise ValueError(f"Job not found: {job_id}")

@@ -72,6 +72,16 @@ class JobSearchAgentTests(unittest.TestCase):
         self.assertEqual(JobPriority.HIGH, updated.priority)
         self.assertEqual(JobPriority.HIGH, self.agent.list_jobs()[0].priority)
 
+    def test_update_deadline_validates_and_persists_date(self) -> None:
+        self.agent.search_and_save("AI Engineer")
+
+        updated = self.agent.update_deadline("demo-002", "2027-01-15")
+
+        self.assertEqual("2027-01-15", updated.deadline)
+        self.assertEqual("2027-01-15", self.agent.list_jobs()[0].deadline)
+        with self.assertRaisesRegex(ValueError, "YYYY-MM-DD"):
+            self.agent.update_deadline("demo-002", "next week")
+
     def test_priority_command_parses_level(self) -> None:
         args = build_parser().parse_args([
             "priority", "demo-002", "--level", "high"
