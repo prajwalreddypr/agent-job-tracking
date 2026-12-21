@@ -34,12 +34,15 @@ class JobSearchAgent:
         self,
         status: Optional[JobStatus] = None,
         sort_priority: bool = False,
+        sort_deadline: bool = False,
     ) -> list[Job]:
         jobs = self.store.load()
         jobs = [job for job in jobs if status is None or job.status == status]
         if sort_priority:
             rank = {JobPriority.HIGH: 0, JobPriority.MEDIUM: 1, JobPriority.LOW: 2}
             jobs.sort(key=lambda job: rank[job.priority])
+        if sort_deadline:
+            jobs.sort(key=lambda job: (not bool(job.deadline), job.deadline))
         return jobs
 
     def status_summary(self) -> dict[str, int]:
