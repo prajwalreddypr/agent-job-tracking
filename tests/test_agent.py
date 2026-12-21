@@ -82,6 +82,14 @@ class JobSearchAgentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "YYYY-MM-DD"):
             self.agent.update_deadline("demo-002", "next week")
 
+    def test_deadline_can_be_cleared(self) -> None:
+        self.agent.search_and_save("AI Engineer")
+        self.agent.update_deadline("demo-002", "2027-01-15")
+
+        updated = self.agent.update_deadline("demo-002", "")
+
+        self.assertEqual("", updated.deadline)
+
     def test_priority_command_parses_level(self) -> None:
         args = build_parser().parse_args([
             "priority", "demo-002", "--level", "high"
