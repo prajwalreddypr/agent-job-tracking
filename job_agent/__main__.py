@@ -21,6 +21,7 @@ def build_parser() -> argparse.ArgumentParser:
     list_command.add_argument("--status", choices=[item.value for item in JobStatus])
     list_command.add_argument("--sort-priority", action="store_true")
     list_command.add_argument("--sort-deadline", action="store_true")
+    list_command.add_argument("--company", help="Filter by company name")
 
     commands.add_parser("summary", help="Count jobs by status")
     commands.add_parser("overdue", help="List jobs past their deadline")
@@ -77,7 +78,12 @@ def main() -> None:
             print_jobs(jobs)
         elif args.command == "list":
             status = JobStatus(args.status) if args.status else None
-            print_jobs(agent.list_jobs(status, args.sort_priority, args.sort_deadline))
+            print_jobs(agent.list_jobs(
+                status=status,
+                sort_priority=args.sort_priority,
+                sort_deadline=args.sort_deadline,
+                company=args.company,
+            ))
         elif args.command == "summary":
             for status, count in agent.status_summary().items():
                 print(f"{status}: {count}")
