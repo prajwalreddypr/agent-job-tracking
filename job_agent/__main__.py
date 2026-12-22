@@ -49,6 +49,7 @@ def build_parser() -> argparse.ArgumentParser:
     export = commands.add_parser("export", help="Export tracked jobs to CSV")
     export.add_argument("--output", default="jobs.csv", help="Output CSV path")
     export.add_argument("--status", choices=[item.value for item in JobStatus])
+    export.add_argument("--company", help="Filter by company name")
     return parser
 
 
@@ -103,7 +104,7 @@ def main() -> None:
             print(f"Removed {job.id}: {job.title}")
         elif args.command == "export":
             status = JobStatus(args.status) if args.status else None
-            output = agent.export_csv(args.output, status)
+            output = agent.export_csv(args.output, status, args.company)
             print(f"Exported jobs to {output}")
     except ValueError as error:
         raise SystemExit(str(error)) from error

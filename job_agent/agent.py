@@ -116,10 +116,11 @@ class JobSearchAgent:
         self,
         path: str = "jobs.csv",
         status: Optional[JobStatus] = None,
+        company: Optional[str] = None,
     ) -> Path:
         output = Path(path)
         output.parent.mkdir(parents=True, exist_ok=True)
-        jobs = self.list_jobs(status)
+        jobs = self.list_jobs(status=status, company=company)
         with output.open("w", newline="", encoding="utf-8") as file:
             writer = csv.DictWriter(file, fieldnames=Job.__dataclass_fields__.keys())
             writer.writeheader()

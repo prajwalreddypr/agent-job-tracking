@@ -185,6 +185,16 @@ class JobSearchAgentTests(unittest.TestCase):
         self.assertEqual("AI Engineer", rows[0]["title"])
         self.assertEqual(1, len(rows))
 
+    def test_export_can_filter_by_company(self) -> None:
+        self.agent.search_and_save("")
+        output = Path(self.temp_dir.name) / "company-jobs.csv"
+
+        self.agent.export_csv(str(output), company="Demo Studio")
+
+        with output.open(newline="", encoding="utf-8") as file:
+            rows = list(csv.DictReader(file))
+        self.assertEqual(["demo-003"], [row["id"] for row in rows])
+
 
 if __name__ == "__main__":
     unittest.main()
