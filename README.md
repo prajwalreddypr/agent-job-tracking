@@ -11,6 +11,7 @@ The template already supports:
 - updating application status and notes;
 - assigning and sorting jobs by priority;
 - tracking, sorting, and reviewing application deadlines;
+- filtering tracked jobs and exports by company;
 - removing jobs that are no longer relevant;
 - exporting tracked jobs to CSV;
 - swapping in a real job-board API through a provider interface.
@@ -32,11 +33,13 @@ python -m job_agent list --sort-deadline
 python -m job_agent overdue
 python -m job_agent deadline demo-001 --clear
 python -m job_agent list --status applied
+python -m job_agent list --company "Example Labs"
 python -m job_agent summary
 python -m job_agent update demo-001 --status withdrawn
 python -m job_agent remove demo-001
 python -m job_agent export --output jobs.csv
 python -m job_agent export --status applied --output applied-jobs.csv
+python -m job_agent export --company "Example Labs" --output example-jobs.csv
 ```
 
 Priorities default to `medium` and can be changed to `low`, `medium`, or `high`.
