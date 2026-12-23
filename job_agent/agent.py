@@ -36,12 +36,19 @@ class JobSearchAgent:
         sort_priority: bool = False,
         sort_deadline: bool = False,
         company: Optional[str] = None,
+        tag: Optional[str] = None,
     ) -> list[Job]:
         jobs = self.store.load()
         jobs = [job for job in jobs if status is None or job.status == status]
         if company:
             company_filter = company.lower()
             jobs = [job for job in jobs if company_filter in job.company.lower()]
+        if tag:
+            tag_filter = tag.lower()
+            jobs = [
+                job for job in jobs
+                if tag_filter in {item.lower() for item in job.tags}
+            ]
         if sort_priority:
             rank = {JobPriority.HIGH: 0, JobPriority.MEDIUM: 1, JobPriority.LOW: 2}
             jobs.sort(key=lambda job: rank[job.priority])

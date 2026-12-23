@@ -172,6 +172,15 @@ class JobSearchAgentTests(unittest.TestCase):
 
         self.assertEqual(["demo-002"], [job.id for job in jobs])
 
+    def test_list_can_filter_by_tag(self) -> None:
+        self.agent.search_and_save("")
+        self.agent.add_tag("demo-001", "Remote")
+        self.agent.add_tag("demo-003", "Frontend")
+
+        jobs = self.agent.list_jobs(tag="remote")
+
+        self.assertEqual(["demo-001"], [job.id for job in jobs])
+
     def test_overdue_jobs_uses_reference_date(self) -> None:
         self.agent.search_and_save("AI Engineer")
         self.agent.search_and_save("Frontend Developer")

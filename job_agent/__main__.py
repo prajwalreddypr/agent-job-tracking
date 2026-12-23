@@ -22,6 +22,7 @@ def build_parser() -> argparse.ArgumentParser:
     list_command.add_argument("--sort-priority", action="store_true")
     list_command.add_argument("--sort-deadline", action="store_true")
     list_command.add_argument("--company", help="Filter by company name")
+    list_command.add_argument("--tag", help="Filter by tag")
 
     commands.add_parser("summary", help="Count jobs by status")
     commands.add_parser("overdue", help="List jobs past their deadline")
@@ -94,6 +95,7 @@ def main() -> None:
                 sort_priority=args.sort_priority,
                 sort_deadline=args.sort_deadline,
                 company=args.company,
+                tag=args.tag,
             ))
         elif args.command == "summary":
             for status, count in agent.status_summary().items():
