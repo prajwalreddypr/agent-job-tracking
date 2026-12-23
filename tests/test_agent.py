@@ -93,6 +93,15 @@ class JobSearchAgentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "YYYY-MM-DD"):
             self.agent.update_deadline("demo-002", "next week")
 
+    def test_add_tag_persists_without_duplicates(self) -> None:
+        self.agent.search_and_save("AI Engineer")
+
+        self.agent.add_tag("demo-002", "Python")
+        updated = self.agent.add_tag("demo-002", "python")
+
+        self.assertEqual(["Python"], updated.tags)
+        self.assertEqual(["Python"], self.agent.list_jobs()[0].tags)
+
     def test_deadline_can_be_cleared(self) -> None:
         self.agent.search_and_save("AI Engineer")
         self.agent.update_deadline("demo-002", "2027-01-15")

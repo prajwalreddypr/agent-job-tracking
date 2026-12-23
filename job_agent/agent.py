@@ -103,6 +103,20 @@ class JobSearchAgent:
                 return job
         raise ValueError(f"Job not found: {job_id}")
 
+    def add_tag(self, job_id: str, tag: str) -> Job:
+        tag = tag.strip()
+        if not tag:
+            raise ValueError("Tag cannot be empty")
+
+        jobs = self.store.load()
+        for job in jobs:
+            if job.id == job_id:
+                if tag.lower() not in {item.lower() for item in job.tags}:
+                    job.tags.append(tag)
+                    self.store.save(jobs)
+                return job
+        raise ValueError(f"Job not found: {job_id}")
+
     def remove_job(self, job_id: str) -> Job:
         jobs = self.store.load()
         for job in jobs:
