@@ -102,6 +102,15 @@ class JobSearchAgentTests(unittest.TestCase):
         self.assertEqual(["Python"], updated.tags)
         self.assertEqual(["Python"], self.agent.list_jobs()[0].tags)
 
+    def test_remove_tag_is_case_insensitive(self) -> None:
+        self.agent.search_and_save("AI Engineer")
+        self.agent.add_tag("demo-002", "Python")
+
+        updated = self.agent.remove_tag("demo-002", "python")
+
+        self.assertEqual([], updated.tags)
+        self.assertEqual([], self.agent.list_jobs()[0].tags)
+
     def test_deadline_can_be_cleared(self) -> None:
         self.agent.search_and_save("AI Engineer")
         self.agent.update_deadline("demo-002", "2027-01-15")
