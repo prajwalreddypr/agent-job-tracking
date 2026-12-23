@@ -40,6 +40,16 @@ class JobSearchAgentTests(unittest.TestCase):
         self.assertEqual("2027-01-15", job.deadline)
         self.assertEqual("2027-01-15", job.to_dict()["deadline"])
 
+    def test_job_tags_round_trip_through_dictionary(self) -> None:
+        job = Job.from_dict({
+            "id": "one", "title": "Engineer", "company": "Example",
+            "location": "Remote", "url": "https://example.com",
+            "tags": ["python", "remote"],
+        })
+
+        self.assertEqual(["python", "remote"], job.tags)
+        self.assertEqual(["python", "remote"], job.to_dict()["tags"])
+
     def test_search_saves_and_deduplicates_jobs(self) -> None:
         first = self.agent.search_and_save("python developer", "remote")
         second = self.agent.search_and_save("python developer", "remote")

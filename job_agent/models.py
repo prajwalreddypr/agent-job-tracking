@@ -32,6 +32,7 @@ class Job:
     status: JobStatus = JobStatus.SAVED
     priority: JobPriority = JobPriority.MEDIUM
     deadline: str = ""
+    tags: list[str] = field(default_factory=list)
     notes: str = ""
     created_at: str = field(
         default_factory=lambda: datetime.now(timezone.utc).isoformat()
