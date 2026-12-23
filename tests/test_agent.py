@@ -239,6 +239,19 @@ class JobSearchAgentTests(unittest.TestCase):
             rows = list(csv.DictReader(file))
         self.assertEqual(["demo-003"], [row["id"] for row in rows])
 
+    def test_export_filters_and_formats_tags(self) -> None:
+        self.agent.search_and_save("")
+        self.agent.add_tag("demo-001", "python")
+        self.agent.add_tag("demo-001", "remote")
+        output = Path(self.temp_dir.name) / "tagged-jobs.csv"
+
+        self.agent.export_csv(str(output), tag="remote")
+
+        with output.open(newline="", encoding="utf-8") as file:
+            rows = list(csv.DictReader(file))
+        self.assertEqual("python;remote", rows[0]["tags"])
+        self.assertEqual(1, len(rows))
+
 
 if __name__ == "__main__":
     unittest.main()
