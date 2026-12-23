@@ -43,6 +43,14 @@ def build_parser() -> argparse.ArgumentParser:
     deadline_value.add_argument("--date", help="Deadline in YYYY-MM-DD format")
     deadline_value.add_argument("--clear", action="store_true", help="Remove deadline")
 
+    tag = commands.add_parser("tag", help="Add a tag to a job")
+    tag.add_argument("job_id")
+    tag.add_argument("tag")
+
+    untag = commands.add_parser("untag", help="Remove a tag from a job")
+    untag.add_argument("job_id")
+    untag.add_argument("tag")
+
     remove = commands.add_parser("remove", help="Remove a tracked job")
     remove.add_argument("job_id")
 
@@ -67,6 +75,8 @@ def print_jobs(jobs: list[Job]) -> None:
             print(f"  Notes: {job.notes}")
         if job.deadline:
             print(f"  Deadline: {job.deadline}")
+        if job.tags:
+            print(f"  Tags: {', '.join(job.tags)}")
 
 
 def main() -> None:
@@ -99,6 +109,12 @@ def main() -> None:
         elif args.command == "deadline":
             job = agent.update_deadline(args.job_id, "" if args.clear else args.date)
             print(f"Deadline for {job.id}: {job.deadline or 'none'}")
+        elif args.command == "tag":
+            job = agent.add_tag(args.job_id, args.tag)
+            print(f"Tags for {job.id}: {', '.join(job.tags)}")
+        elif args.command == "untag":
+            job = agent.remove_tag(args.job_id, args.tag)
+            print(f"Tags for {job.id}: {', '.join(job.tags) or 'none'}")
         elif args.command == "remove":
             job = agent.remove_job(args.job_id)
             print(f"Removed {job.id}: {job.title}")

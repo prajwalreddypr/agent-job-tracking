@@ -140,6 +140,13 @@ class JobSearchAgentTests(unittest.TestCase):
 
         self.assertEqual("Sample Systems", args.company)
 
+    def test_tag_commands_parse_values(self) -> None:
+        add_args = build_parser().parse_args(["tag", "demo-002", "python"])
+        remove_args = build_parser().parse_args(["untag", "demo-002", "python"])
+
+        self.assertEqual(("demo-002", "python"), (add_args.job_id, add_args.tag))
+        self.assertEqual("untag", remove_args.command)
+
     def test_list_can_sort_high_priority_first(self) -> None:
         self.agent.search_and_save("")
         self.agent.update_priority("demo-003", JobPriority.HIGH)
