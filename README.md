@@ -14,6 +14,7 @@ The template already supports:
 - filtering tracked jobs and exports by company;
 - tagging jobs and filtering listings or exports by tag;
 - searching tracked jobs across their text fields;
+- scoring job matches and filtering by minimum score;
 - removing jobs that are no longer relevant;
 - exporting tracked jobs to CSV;
 - swapping in a real job-board API through a provider interface.
@@ -30,6 +31,9 @@ python -m job_agent list
 python -m job_agent update demo-001 --status applied --notes "Applied on company site"
 python -m job_agent priority demo-001 --level high
 python -m job_agent list --sort-priority
+python -m job_agent score demo-001 --value 90
+python -m job_agent list --sort-score
+python -m job_agent list --min-score 80
 python -m job_agent deadline demo-001 --date 2027-01-15
 python -m job_agent list --sort-deadline
 python -m job_agent overdue
@@ -47,6 +51,7 @@ python -m job_agent export --output jobs.csv
 python -m job_agent export --status applied --output applied-jobs.csv
 python -m job_agent export --company "Example Labs" --output example-jobs.csv
 python -m job_agent export --tag python --output python-jobs.csv
+python -m job_agent export --min-score 80 --output strong-matches.csv
 ```
 
 Priorities default to `medium` and can be changed to `low`, `medium`, or `high`.
@@ -55,6 +60,7 @@ Deadlines use `YYYY-MM-DD` format and are also included in CSV exports.
 Tags are matched case-insensitively and exported as semicolon-separated values.
 Tracked-job searches match every query word across titles, companies, locations,
 descriptions, notes, and tags.
+Match scores range from 0 to 100 and are included in CSV exports.
 
 Data is written to `data/jobs.json`. That file is ignored by Git.
 
