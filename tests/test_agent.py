@@ -147,6 +147,12 @@ class JobSearchAgentTests(unittest.TestCase):
         self.assertEqual("demo-002", args.job_id)
         self.assertEqual("high", args.level)
 
+    def test_score_command_parses_value(self) -> None:
+        args = build_parser().parse_args(["score", "demo-002", "--value", "92"])
+
+        self.assertEqual("demo-002", args.job_id)
+        self.assertEqual(92, args.value)
+
     def test_deadline_command_parses_date(self) -> None:
         args = build_parser().parse_args([
             "deadline", "demo-002", "--date", "2027-01-15"

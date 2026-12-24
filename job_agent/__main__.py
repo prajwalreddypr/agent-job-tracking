@@ -39,6 +39,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--level", required=True, choices=[item.value for item in JobPriority]
     )
 
+    score = commands.add_parser("score", help="Set a job match score")
+    score.add_argument("job_id")
+    score.add_argument("--value", required=True, type=int, help="Score from 0 to 100")
+
     deadline = commands.add_parser("deadline", help="Set a job deadline")
     deadline.add_argument("job_id")
     deadline_value = deadline.add_mutually_exclusive_group(required=True)
@@ -111,6 +115,9 @@ def main() -> None:
         elif args.command == "priority":
             job = agent.update_priority(args.job_id, JobPriority(args.level))
             print(f"Priority for {job.id}: {job.priority.value}")
+        elif args.command == "score":
+            job = agent.update_match_score(args.job_id, args.value)
+            print(f"Match score for {job.id}: {job.match_score}")
         elif args.command == "deadline":
             job = agent.update_deadline(args.job_id, "" if args.clear else args.date)
             print(f"Deadline for {job.id}: {job.deadline or 'none'}")
