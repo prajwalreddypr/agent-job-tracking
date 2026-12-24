@@ -140,6 +140,11 @@ class JobSearchAgentTests(unittest.TestCase):
 
         self.assertEqual("Sample Systems", args.company)
 
+    def test_list_command_parses_query(self) -> None:
+        args = build_parser().parse_args(["list", "--query", "python remote"])
+
+        self.assertEqual("python remote", args.query)
+
     def test_tag_commands_parse_values(self) -> None:
         add_args = build_parser().parse_args(["tag", "demo-002", "python"])
         remove_args = build_parser().parse_args(["untag", "demo-002", "python"])
