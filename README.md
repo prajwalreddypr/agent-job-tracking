@@ -13,6 +13,7 @@ The template already supports:
 - tracking, sorting, and reviewing application deadlines;
 - filtering tracked jobs and exports by company;
 - tagging jobs and filtering listings or exports by tag;
+- searching tracked jobs across their text fields;
 - removing jobs that are no longer relevant;
 - exporting tracked jobs to CSV;
 - swapping in a real job-board API through a provider interface.
@@ -37,6 +38,7 @@ python -m job_agent list --status applied
 python -m job_agent list --company "Example Labs"
 python -m job_agent tag demo-001 python
 python -m job_agent list --tag python
+python -m job_agent list --query "python remote"
 python -m job_agent untag demo-001 python
 python -m job_agent summary
 python -m job_agent update demo-001 --status withdrawn
@@ -51,6 +53,8 @@ Priorities default to `medium` and can be changed to `low`, `medium`, or `high`.
 CSV exports include the priority column.
 Deadlines use `YYYY-MM-DD` format and are also included in CSV exports.
 Tags are matched case-insensitively and exported as semicolon-separated values.
+Tracked-job searches match every query word across titles, companies, locations,
+descriptions, notes, and tags.
 
 Data is written to `data/jobs.json`. That file is ignored by Git.
 
