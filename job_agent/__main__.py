@@ -21,6 +21,7 @@ def build_parser() -> argparse.ArgumentParser:
     list_command.add_argument("--status", choices=[item.value for item in JobStatus])
     list_command.add_argument("--sort-priority", action="store_true")
     list_command.add_argument("--sort-deadline", action="store_true")
+    list_command.add_argument("--sort-score", action="store_true")
     list_command.add_argument("--company", help="Filter by company name")
     list_command.add_argument("--tag", help="Filter by tag")
     list_command.add_argument("--query", help="Search tracked job text")
@@ -84,6 +85,8 @@ def print_jobs(jobs: list[Job]) -> None:
             print(f"  Deadline: {job.deadline}")
         if job.tags:
             print(f"  Tags: {', '.join(job.tags)}")
+        if job.match_score:
+            print(f"  Match: {job.match_score}/100")
 
 
 def main() -> None:
@@ -103,6 +106,7 @@ def main() -> None:
                 company=args.company,
                 tag=args.tag,
                 query=args.query,
+                sort_score=args.sort_score,
             ))
         elif args.command == "summary":
             for status, count in agent.status_summary().items():

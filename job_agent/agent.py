@@ -38,6 +38,7 @@ class JobSearchAgent:
         company: Optional[str] = None,
         tag: Optional[str] = None,
         query: Optional[str] = None,
+        sort_score: bool = False,
     ) -> list[Job]:
         jobs = self.store.load()
         jobs = [job for job in jobs if status is None or job.status == status]
@@ -64,6 +65,8 @@ class JobSearchAgent:
             jobs.sort(key=lambda job: rank[job.priority])
         if sort_deadline:
             jobs.sort(key=lambda job: (not bool(job.deadline), job.deadline))
+        if sort_score:
+            jobs.sort(key=lambda job: job.match_score, reverse=True)
         return jobs
 
     def status_summary(self) -> dict[str, int]:

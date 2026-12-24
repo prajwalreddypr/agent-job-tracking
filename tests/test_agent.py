@@ -187,6 +187,15 @@ class JobSearchAgentTests(unittest.TestCase):
 
         self.assertEqual(["demo-003", "demo-002", "demo-001"], [job.id for job in jobs])
 
+    def test_list_can_sort_highest_match_score_first(self) -> None:
+        self.agent.search_and_save("")
+        self.agent.update_match_score("demo-001", 70)
+        self.agent.update_match_score("demo-003", 95)
+
+        jobs = self.agent.list_jobs(sort_score=True)
+
+        self.assertEqual(["demo-003", "demo-001", "demo-002"], [job.id for job in jobs])
+
     def test_list_can_sort_earliest_deadline_first(self) -> None:
         self.agent.search_and_save("")
         self.agent.update_deadline("demo-001", "2027-02-01")
