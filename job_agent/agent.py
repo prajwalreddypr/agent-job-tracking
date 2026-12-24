@@ -37,6 +37,7 @@ class JobSearchAgent:
         sort_deadline: bool = False,
         company: Optional[str] = None,
         tag: Optional[str] = None,
+        query: Optional[str] = None,
     ) -> list[Job]:
         jobs = self.store.load()
         jobs = [job for job in jobs if status is None or job.status == status]
@@ -48,6 +49,15 @@ class JobSearchAgent:
             jobs = [
                 job for job in jobs
                 if tag_filter in {item.lower() for item in job.tags}
+            ]
+        if query:
+            terms = query.lower().split()
+            jobs = [
+                job for job in jobs
+                if all(term in " ".join((
+                    job.title, job.company, job.location, job.description,
+                    job.notes, " ".join(job.tags),
+                )).lower() for term in terms)
             ]
         if sort_priority:
             rank = {JobPriority.HIGH: 0, JobPriority.MEDIUM: 1, JobPriority.LOW: 2}
