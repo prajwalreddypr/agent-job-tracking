@@ -105,6 +105,18 @@ class JobSearchAgent:
                 return job
         raise ValueError(f"Job not found: {job_id}")
 
+    def update_match_score(self, job_id: str, score: int) -> Job:
+        if not 0 <= score <= 100:
+            raise ValueError("Match score must be between 0 and 100")
+
+        jobs = self.store.load()
+        for job in jobs:
+            if job.id == job_id:
+                job.match_score = score
+                self.store.save(jobs)
+                return job
+        raise ValueError(f"Job not found: {job_id}")
+
     def update_deadline(self, job_id: str, deadline: str) -> Job:
         if deadline:
             try:

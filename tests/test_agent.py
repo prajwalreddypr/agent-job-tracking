@@ -93,6 +93,16 @@ class JobSearchAgentTests(unittest.TestCase):
         self.assertEqual(JobPriority.HIGH, updated.priority)
         self.assertEqual(JobPriority.HIGH, self.agent.list_jobs()[0].priority)
 
+    def test_update_match_score_validates_and_persists(self) -> None:
+        self.agent.search_and_save("AI Engineer")
+
+        updated = self.agent.update_match_score("demo-002", 92)
+
+        self.assertEqual(92, updated.match_score)
+        self.assertEqual(92, self.agent.list_jobs()[0].match_score)
+        with self.assertRaisesRegex(ValueError, "between 0 and 100"):
+            self.agent.update_match_score("demo-002", 101)
+
     def test_update_deadline_validates_and_persists_date(self) -> None:
         self.agent.search_and_save("AI Engineer")
 
