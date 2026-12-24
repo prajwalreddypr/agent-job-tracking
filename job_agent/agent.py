@@ -39,6 +39,7 @@ class JobSearchAgent:
         tag: Optional[str] = None,
         query: Optional[str] = None,
         sort_score: bool = False,
+        min_score: Optional[int] = None,
     ) -> list[Job]:
         jobs = self.store.load()
         jobs = [job for job in jobs if status is None or job.status == status]
@@ -60,6 +61,8 @@ class JobSearchAgent:
                     job.notes, " ".join(job.tags),
                 )).lower() for term in terms)
             ]
+        if min_score is not None:
+            jobs = [job for job in jobs if job.match_score >= min_score]
         if sort_priority:
             rank = {JobPriority.HIGH: 0, JobPriority.MEDIUM: 1, JobPriority.LOW: 2}
             jobs.sort(key=lambda job: rank[job.priority])
@@ -176,10 +179,13 @@ class JobSearchAgent:
         status: Optional[JobStatus] = None,
         company: Optional[str] = None,
         tag: Optional[str] = None,
+        min_score: Optional[int] = None,
     ) -> Path:
         output = Path(path)
         output.parent.mkdir(parents=True, exist_ok=True)
-        jobs = self.list_jobs(status=status, company=company, tag=tag)
+        jobs = self.list_jobs(
+            status=status, company=company, tag=tag, min_score=min_score
+        )
         with output.open("w", newline="", encoding="utf-8") as file:
             writer = csv.DictWriter(file, fieldnames=Job.__dataclass_fields__.keys())
             writer.writeheader()

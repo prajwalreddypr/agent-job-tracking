@@ -196,6 +196,15 @@ class JobSearchAgentTests(unittest.TestCase):
 
         self.assertEqual(["demo-003", "demo-001", "demo-002"], [job.id for job in jobs])
 
+    def test_list_can_filter_by_minimum_score(self) -> None:
+        self.agent.search_and_save("")
+        self.agent.update_match_score("demo-001", 70)
+        self.agent.update_match_score("demo-003", 95)
+
+        jobs = self.agent.list_jobs(min_score=80)
+
+        self.assertEqual(["demo-003"], [job.id for job in jobs])
+
     def test_list_can_sort_earliest_deadline_first(self) -> None:
         self.agent.search_and_save("")
         self.agent.update_deadline("demo-001", "2027-02-01")
@@ -298,6 +307,17 @@ class JobSearchAgentTests(unittest.TestCase):
             rows = list(csv.DictReader(file))
         self.assertEqual("python;remote", rows[0]["tags"])
         self.assertEqual(1, len(rows))
+
+    def test_export_can_filter_by_minimum_score(self) -> None:
+        self.agent.search_and_save("")
+        self.agent.update_match_score("demo-002", 90)
+        output = Path(self.temp_dir.name) / "matched-jobs.csv"
+
+        self.agent.export_csv(str(output), min_score=80)
+
+        with output.open(newline="", encoding="utf-8") as file:
+            rows = list(csv.DictReader(file))
+        self.assertEqual(["demo-002"], [row["id"] for row in rows])
 
 
 if __name__ == "__main__":
