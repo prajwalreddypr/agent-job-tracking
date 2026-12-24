@@ -31,6 +31,7 @@ class Job:
     description: str = ""
     status: JobStatus = JobStatus.SAVED
     priority: JobPriority = JobPriority.MEDIUM
+    match_score: int = 0
     deadline: str = ""
     tags: list[str] = field(default_factory=list)
     notes: str = ""

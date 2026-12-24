@@ -50,6 +50,16 @@ class JobSearchAgentTests(unittest.TestCase):
         self.assertEqual(["python", "remote"], job.tags)
         self.assertEqual(["python", "remote"], job.to_dict()["tags"])
 
+    def test_job_match_score_round_trips_through_dictionary(self) -> None:
+        job = Job.from_dict({
+            "id": "one", "title": "Engineer", "company": "Example",
+            "location": "Remote", "url": "https://example.com",
+            "match_score": 85,
+        })
+
+        self.assertEqual(85, job.match_score)
+        self.assertEqual(85, job.to_dict()["match_score"])
+
     def test_search_saves_and_deduplicates_jobs(self) -> None:
         first = self.agent.search_and_save("python developer", "remote")
         second = self.agent.search_and_save("python developer", "remote")
