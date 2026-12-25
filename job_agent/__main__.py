@@ -81,6 +81,8 @@ def print_jobs(jobs: list[Job]) -> None:
             f"{job.id}: {job.title} at {job.company}"
         )
         print(f"  {job.location} | {job.url}")
+        if job.source:
+            print(f"  Source: {job.source}")
         if job.notes:
             print(f"  Notes: {job.notes}")
         if job.deadline:

@@ -23,6 +23,7 @@ class DemoJobProvider:
             location="Remote",
             url="https://example.com/jobs/demo-001",
             description="Build Python services and automation tools.",
+            source="Example Careers",
         ),
         Job(
             id="demo-002",
@@ -31,6 +32,7 @@ class DemoJobProvider:
             location="Paris, France",
             url="https://example.com/jobs/demo-002",
             description="Develop and evaluate practical AI agents.",
+            source="Sample Jobs",
         ),
         Job(
             id="demo-003",
@@ -39,6 +41,7 @@ class DemoJobProvider:
             location="Remote",
             url="https://example.com/jobs/demo-003",
             description="Create accessible web interfaces with TypeScript.",
+            source="Demo Careers",
         ),
     )
 

@@ -29,6 +29,7 @@ class Job:
     location: str
     url: str
     description: str = ""
+    source: str = ""
     status: JobStatus = JobStatus.SAVED
     priority: JobPriority = JobPriority.MEDIUM
     match_score: int = 0
