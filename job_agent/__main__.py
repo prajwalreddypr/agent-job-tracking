@@ -26,6 +26,7 @@ def build_parser() -> argparse.ArgumentParser:
     list_command.add_argument("--tag", help="Filter by tag")
     list_command.add_argument("--query", help="Search tracked job text")
     list_command.add_argument("--min-score", type=int, help="Minimum match score")
+    list_command.add_argument("--source", help="Filter by source")
 
     commands.add_parser("summary", help="Count jobs by status")
     commands.add_parser("overdue", help="List jobs past their deadline")
@@ -72,6 +73,7 @@ def build_parser() -> argparse.ArgumentParser:
     export.add_argument("--company", help="Filter by company name")
     export.add_argument("--tag", help="Filter by tag")
     export.add_argument("--min-score", type=int, help="Minimum match score")
+    export.add_argument("--source", help="Filter by source")
     return parser
 
 
@@ -116,6 +118,7 @@ def main() -> None:
                 query=args.query,
                 sort_score=args.sort_score,
                 min_score=args.min_score,
+                source=args.source,
             ))
         elif args.command == "summary":
             for status, count in agent.status_summary().items():
@@ -149,7 +152,8 @@ def main() -> None:
         elif args.command == "export":
             status = JobStatus(args.status) if args.status else None
             output = agent.export_csv(
-                args.output, status, args.company, args.tag, args.min_score
+                args.output, status, args.company, args.tag, args.min_score,
+                args.source,
             )
             print(f"Exported jobs to {output}")
     except ValueError as error:

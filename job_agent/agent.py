@@ -40,12 +40,16 @@ class JobSearchAgent:
         query: Optional[str] = None,
         sort_score: bool = False,
         min_score: Optional[int] = None,
+        source: Optional[str] = None,
     ) -> list[Job]:
         jobs = self.store.load()
         jobs = [job for job in jobs if status is None or job.status == status]
         if company:
             company_filter = company.lower()
             jobs = [job for job in jobs if company_filter in job.company.lower()]
+        if source:
+            source_filter = source.lower()
+            jobs = [job for job in jobs if source_filter in job.source.lower()]
         if tag:
             tag_filter = tag.lower()
             jobs = [
@@ -193,11 +197,13 @@ class JobSearchAgent:
         company: Optional[str] = None,
         tag: Optional[str] = None,
         min_score: Optional[int] = None,
+        source: Optional[str] = None,
     ) -> Path:
         output = Path(path)
         output.parent.mkdir(parents=True, exist_ok=True)
         jobs = self.list_jobs(
-            status=status, company=company, tag=tag, min_score=min_score
+            status=status, company=company, tag=tag, min_score=min_score,
+            source=source,
         )
         with output.open("w", newline="", encoding="utf-8") as file:
             writer = csv.DictWriter(file, fieldnames=Job.__dataclass_fields__.keys())

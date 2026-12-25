@@ -15,6 +15,7 @@ The template already supports:
 - tagging jobs and filtering listings or exports by tag;
 - searching tracked jobs across their text fields;
 - scoring job matches and filtering by minimum score;
+- tracking and filtering jobs by posting source;
 - removing jobs that are no longer relevant;
 - exporting tracked jobs to CSV;
 - swapping in a real job-board API through a provider interface.
@@ -32,6 +33,7 @@ python -m job_agent update demo-001 --status applied --notes "Applied on company
 python -m job_agent priority demo-001 --level high
 python -m job_agent list --sort-priority
 python -m job_agent score demo-001 --value 90
+python -m job_agent source demo-001 --name LinkedIn
 python -m job_agent list --sort-score
 python -m job_agent list --min-score 80
 python -m job_agent deadline demo-001 --date 2027-01-15
@@ -52,6 +54,7 @@ python -m job_agent export --status applied --output applied-jobs.csv
 python -m job_agent export --company "Example Labs" --output example-jobs.csv
 python -m job_agent export --tag python --output python-jobs.csv
 python -m job_agent export --min-score 80 --output strong-matches.csv
+python -m job_agent export --source LinkedIn --output linkedin-jobs.csv
 ```
 
 Priorities default to `medium` and can be changed to `low`, `medium`, or `high`.

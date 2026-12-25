@@ -246,6 +246,13 @@ class JobSearchAgentTests(unittest.TestCase):
 
         self.assertEqual(["demo-002"], [job.id for job in jobs])
 
+    def test_list_can_filter_by_source(self) -> None:
+        self.agent.search_and_save("")
+
+        jobs = self.agent.list_jobs(source="sample")
+
+        self.assertEqual(["demo-002"], [job.id for job in jobs])
+
     def test_list_can_filter_by_tag(self) -> None:
         self.agent.search_and_save("")
         self.agent.add_tag("demo-001", "Remote")
@@ -319,6 +326,16 @@ class JobSearchAgentTests(unittest.TestCase):
         with output.open(newline="", encoding="utf-8") as file:
             rows = list(csv.DictReader(file))
         self.assertEqual(["demo-003"], [row["id"] for row in rows])
+
+    def test_export_can_filter_by_source(self) -> None:
+        self.agent.search_and_save("")
+        output = Path(self.temp_dir.name) / "source-jobs.csv"
+
+        self.agent.export_csv(str(output), source="Example Careers")
+
+        with output.open(newline="", encoding="utf-8") as file:
+            rows = list(csv.DictReader(file))
+        self.assertEqual(["demo-001"], [row["id"] for row in rows])
 
     def test_export_filters_and_formats_tags(self) -> None:
         self.agent.search_and_save("")
