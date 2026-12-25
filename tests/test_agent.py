@@ -113,6 +113,21 @@ class JobSearchAgentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "between 0 and 100"):
             self.agent.update_match_score("demo-002", 101)
 
+    def test_update_source_validates_and_persists(self) -> None:
+        self.agent.search_and_save("AI Engineer")
+
+        updated = self.agent.update_source("demo-002", "  LinkedIn  ")
+
+        self.assertEqual("LinkedIn", updated.source)
+        self.assertEqual("LinkedIn", self.agent.list_jobs()[0].source)
+
+    def test_source_command_parses_name(self) -> None:
+        args = build_parser().parse_args([
+            "source", "demo-002", "--name", "LinkedIn"
+        ])
+
+        self.assertEqual("LinkedIn", args.name)
+
     def test_update_deadline_validates_and_persists_date(self) -> None:
         self.agent.search_and_save("AI Engineer")
 

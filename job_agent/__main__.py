@@ -45,6 +45,10 @@ def build_parser() -> argparse.ArgumentParser:
     score.add_argument("job_id")
     score.add_argument("--value", required=True, type=int, help="Score from 0 to 100")
 
+    source = commands.add_parser("source", help="Set a job source")
+    source.add_argument("job_id")
+    source.add_argument("--name", required=True, help="Source name")
+
     deadline = commands.add_parser("deadline", help="Set a job deadline")
     deadline.add_argument("job_id")
     deadline_value = deadline.add_mutually_exclusive_group(required=True)
@@ -127,6 +131,9 @@ def main() -> None:
         elif args.command == "score":
             job = agent.update_match_score(args.job_id, args.value)
             print(f"Match score for {job.id}: {job.match_score}")
+        elif args.command == "source":
+            job = agent.update_source(args.job_id, args.name)
+            print(f"Source for {job.id}: {job.source}")
         elif args.command == "deadline":
             job = agent.update_deadline(args.job_id, "" if args.clear else args.date)
             print(f"Deadline for {job.id}: {job.deadline or 'none'}")

@@ -123,6 +123,19 @@ class JobSearchAgent:
                 return job
         raise ValueError(f"Job not found: {job_id}")
 
+    def update_source(self, job_id: str, source: str) -> Job:
+        source = source.strip()
+        if not source:
+            raise ValueError("Source cannot be empty")
+
+        jobs = self.store.load()
+        for job in jobs:
+            if job.id == job_id:
+                job.source = source
+                self.store.save(jobs)
+                return job
+        raise ValueError(f"Job not found: {job_id}")
+
     def update_deadline(self, job_id: str, deadline: str) -> Job:
         if deadline:
             try:
