@@ -50,6 +50,11 @@ def build_parser() -> argparse.ArgumentParser:
     source.add_argument("job_id")
     source.add_argument("--name", required=True, help="Source name")
 
+    contact = commands.add_parser("contact", help="Set recruiter contact details")
+    contact.add_argument("job_id")
+    contact.add_argument("--name", default="", help="Recruiter name")
+    contact.add_argument("--email", default="", help="Recruiter email")
+
     deadline = commands.add_parser("deadline", help="Set a job deadline")
     deadline.add_argument("job_id")
     deadline_value = deadline.add_mutually_exclusive_group(required=True)
@@ -89,6 +94,9 @@ def print_jobs(jobs: list[Job]) -> None:
         print(f"  {job.location} | {job.url}")
         if job.source:
             print(f"  Source: {job.source}")
+        if job.contact_name or job.contact_email:
+            details = " | ".join(filter(None, (job.contact_name, job.contact_email)))
+            print(f"  Contact: {details}")
         if job.notes:
             print(f"  Notes: {job.notes}")
         if job.deadline:
@@ -137,6 +145,9 @@ def main() -> None:
         elif args.command == "source":
             job = agent.update_source(args.job_id, args.name)
             print(f"Source for {job.id}: {job.source}")
+        elif args.command == "contact":
+            job = agent.update_contact(args.job_id, args.name, args.email)
+            print_jobs([job])
         elif args.command == "deadline":
             job = agent.update_deadline(args.job_id, "" if args.clear else args.date)
             print(f"Deadline for {job.id}: {job.deadline or 'none'}")

@@ -140,6 +140,14 @@ class JobSearchAgentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "name or email"):
             self.agent.update_contact("demo-002", "", "")
 
+    def test_contact_command_parses_details(self) -> None:
+        args = build_parser().parse_args([
+            "contact", "demo-002", "--name", "Sam", "--email", "sam@example.com"
+        ])
+
+        self.assertEqual("Sam", args.name)
+        self.assertEqual("sam@example.com", args.email)
+
     def test_update_deadline_validates_and_persists_date(self) -> None:
         self.agent.search_and_save("AI Engineer")
 

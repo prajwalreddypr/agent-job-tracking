@@ -16,6 +16,7 @@ The template already supports:
 - searching tracked jobs across their text fields;
 - scoring job matches and filtering by minimum score;
 - tracking and filtering jobs by posting source;
+- saving recruiter names and email addresses;
 - removing jobs that are no longer relevant;
 - exporting tracked jobs to CSV;
 - swapping in a real job-board API through a provider interface.
@@ -34,6 +35,7 @@ python -m job_agent priority demo-001 --level high
 python -m job_agent list --sort-priority
 python -m job_agent score demo-001 --value 90
 python -m job_agent source demo-001 --name LinkedIn
+python -m job_agent contact demo-001 --name "Sam Recruiter" --email sam@example.com
 python -m job_agent list --sort-score
 python -m job_agent list --min-score 80
 python -m job_agent deadline demo-001 --date 2027-01-15
