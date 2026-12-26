@@ -140,6 +140,20 @@ class JobSearchAgent:
                 return job
         raise ValueError(f"Job not found: {job_id}")
 
+    def update_contact(self, job_id: str, name: str, email: str) -> Job:
+        name, email = name.strip(), email.strip()
+        if not name and not email:
+            raise ValueError("Contact name or email is required")
+
+        jobs = self.store.load()
+        for job in jobs:
+            if job.id == job_id:
+                job.contact_name = name
+                job.contact_email = email
+                self.store.save(jobs)
+                return job
+        raise ValueError(f"Job not found: {job_id}")
+
     def update_deadline(self, job_id: str, deadline: str) -> Job:
         if deadline:
             try:

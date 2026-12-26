@@ -30,6 +30,8 @@ class Job:
     url: str
     description: str = ""
     source: str = ""
+    contact_name: str = ""
+    contact_email: str = ""
     status: JobStatus = JobStatus.SAVED
     priority: JobPriority = JobPriority.MEDIUM
     match_score: int = 0

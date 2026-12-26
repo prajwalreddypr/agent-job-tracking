@@ -128,6 +128,18 @@ class JobSearchAgentTests(unittest.TestCase):
 
         self.assertEqual("LinkedIn", args.name)
 
+    def test_update_contact_validates_and_persists(self) -> None:
+        self.agent.search_and_save("AI Engineer")
+
+        updated = self.agent.update_contact(
+            "demo-002", "  Sam Recruiter  ", " sam@example.com "
+        )
+
+        self.assertEqual("Sam Recruiter", updated.contact_name)
+        self.assertEqual("sam@example.com", self.agent.list_jobs()[0].contact_email)
+        with self.assertRaisesRegex(ValueError, "name or email"):
+            self.agent.update_contact("demo-002", "", "")
+
     def test_update_deadline_validates_and_persists_date(self) -> None:
         self.agent.search_and_save("AI Engineer")
 
