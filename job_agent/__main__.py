@@ -74,6 +74,13 @@ def build_parser() -> argparse.ArgumentParser:
     applied_value.add_argument("--date", help="Date in YYYY-MM-DD format")
     applied_value.add_argument("--clear", action="store_true", help="Remove date")
 
+    interview = commands.add_parser("interview", help="Schedule an interview")
+    interview.add_argument("job_id")
+    interview_value = interview.add_mutually_exclusive_group(required=True)
+    interview_value.add_argument("--date", help="Date in YYYY-MM-DD format")
+    interview_value.add_argument("--clear", action="store_true", help="Remove schedule")
+    interview.add_argument("--format", default="", help="Phone, video, or onsite")
+
     tag = commands.add_parser("tag", help="Add a tag to a job")
     tag.add_argument("job_id")
     tag.add_argument("tag")
@@ -118,6 +125,9 @@ def print_jobs(jobs: list[Job]) -> None:
             print(f"  Applied: {job.applied_date}")
         if job.follow_up_date:
             print(f"  Follow up: {job.follow_up_date}")
+        if job.interview_date:
+            suffix = f" ({job.interview_format})" if job.interview_format else ""
+            print(f"  Interview: {job.interview_date}{suffix}")
         if job.tags:
             print(f"  Tags: {', '.join(job.tags)}")
         if job.match_score:
@@ -175,6 +185,11 @@ def main() -> None:
         elif args.command == "applied":
             job = agent.update_application_date(args.job_id, "" if args.clear else args.date)
             print(f"Application date for {job.id}: {job.applied_date or 'none'}")
+        elif args.command == "interview":
+            job = agent.update_interview(
+                args.job_id, "" if args.clear else args.date, args.format
+            )
+            print_jobs([job])
         elif args.command == "tag":
             job = agent.add_tag(args.job_id, args.tag)
             print(f"Tags for {job.id}: {', '.join(job.tags)}")
