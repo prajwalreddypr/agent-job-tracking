@@ -194,6 +194,21 @@ class JobSearchAgent:
                 return job
         raise ValueError(f"Job not found: {job_id}")
 
+    def update_application_date(self, job_id: str, applied_date: str) -> Job:
+        if applied_date:
+            try:
+                date.fromisoformat(applied_date)
+            except ValueError as error:
+                raise ValueError("Application date must use YYYY-MM-DD format") from error
+
+        jobs = self.store.load()
+        for job in jobs:
+            if job.id == job_id:
+                job.applied_date = applied_date
+                self.store.save(jobs)
+                return job
+        raise ValueError(f"Job not found: {job_id}")
+
     def add_tag(self, job_id: str, tag: str) -> Job:
         tag = tag.strip()
         if not tag:
