@@ -38,6 +38,7 @@ python -m job_agent score demo-001 --value 90
 python -m job_agent source demo-001 --name LinkedIn
 python -m job_agent contact demo-001 --name "Sam Recruiter" --email sam@example.com
 python -m job_agent follow-up demo-001 --date 2027-01-20
+python -m job_agent list --follow-up-before 2027-01-31
 python -m job_agent list --sort-score
 python -m job_agent list --min-score 80
 python -m job_agent deadline demo-001 --date 2027-01-15
