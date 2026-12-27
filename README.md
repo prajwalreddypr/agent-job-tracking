@@ -42,6 +42,7 @@ python -m job_agent contact demo-001 --name "Sam Recruiter" --email sam@example.
 python -m job_agent follow-up demo-001 --date 2027-01-20
 python -m job_agent applied demo-001 --date 2027-01-05
 python -m job_agent interview demo-001 --date 2027-02-01 --format video
+python -m job_agent list --interview-before 2027-02-15
 python -m job_agent list --follow-up-before 2027-01-31
 python -m job_agent list --sort-score
 python -m job_agent list --min-score 80

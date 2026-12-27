@@ -42,6 +42,7 @@ class JobSearchAgent:
         min_score: Optional[int] = None,
         source: Optional[str] = None,
         follow_up_before: Optional[str] = None,
+        interview_before: Optional[str] = None,
     ) -> list[Job]:
         jobs = self.store.load()
         jobs = [job for job in jobs if status is None or job.status == status]
@@ -76,6 +77,15 @@ class JobSearchAgent:
             jobs = [
                 job for job in jobs
                 if job.follow_up_date and job.follow_up_date <= follow_up_before
+            ]
+        if interview_before:
+            try:
+                date.fromisoformat(interview_before)
+            except ValueError as error:
+                raise ValueError("Interview filter must use YYYY-MM-DD format") from error
+            jobs = [
+                job for job in jobs
+                if job.interview_date and job.interview_date <= interview_before
             ]
         if sort_priority:
             rank = {JobPriority.HIGH: 0, JobPriority.MEDIUM: 1, JobPriority.LOW: 2}

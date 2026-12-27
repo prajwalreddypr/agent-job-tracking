@@ -326,6 +326,17 @@ class JobSearchAgentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "YYYY-MM-DD"):
             self.agent.list_jobs(follow_up_before="soon")
 
+    def test_list_can_filter_upcoming_interviews(self) -> None:
+        self.agent.search_and_save("")
+        self.agent.update_interview("demo-001", "2027-02-01")
+        self.agent.update_interview("demo-002", "2027-03-01")
+
+        jobs = self.agent.list_jobs(interview_before="2027-02-15")
+
+        self.assertEqual(["demo-001"], [job.id for job in jobs])
+        with self.assertRaisesRegex(ValueError, "YYYY-MM-DD"):
+            self.agent.list_jobs(interview_before="soon")
+
     def test_list_can_filter_by_company(self) -> None:
         self.agent.search_and_save("")
 

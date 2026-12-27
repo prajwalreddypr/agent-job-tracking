@@ -28,6 +28,7 @@ def build_parser() -> argparse.ArgumentParser:
     list_command.add_argument("--min-score", type=int, help="Minimum match score")
     list_command.add_argument("--source", help="Filter by source")
     list_command.add_argument("--follow-up-before", help="Latest follow-up date")
+    list_command.add_argument("--interview-before", help="Latest interview date")
 
     commands.add_parser("summary", help="Count jobs by status")
     commands.add_parser("overdue", help="List jobs past their deadline")
@@ -155,6 +156,7 @@ def main() -> None:
                 min_score=args.min_score,
                 source=args.source,
                 follow_up_before=args.follow_up_before,
+                interview_before=args.interview_before,
             ))
         elif args.command == "summary":
             for status, count in agent.status_summary().items():
