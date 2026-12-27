@@ -178,6 +178,15 @@ class JobSearchAgentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "YYYY-MM-DD"):
             self.agent.update_application_date("demo-002", "last week")
 
+    def test_applied_command_parses_date_and_clear(self) -> None:
+        dated = build_parser().parse_args([
+            "applied", "demo-002", "--date", "2027-01-05"
+        ])
+        cleared = build_parser().parse_args(["applied", "demo-002", "--clear"])
+
+        self.assertEqual("2027-01-05", dated.date)
+        self.assertTrue(cleared.clear)
+
     def test_follow_up_command_parses_date_and_clear(self) -> None:
         dated = build_parser().parse_args([
             "follow-up", "demo-002", "--date", "2027-01-20"

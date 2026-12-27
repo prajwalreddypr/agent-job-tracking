@@ -68,6 +68,12 @@ def build_parser() -> argparse.ArgumentParser:
     follow_up_value.add_argument("--date", help="Date in YYYY-MM-DD format")
     follow_up_value.add_argument("--clear", action="store_true", help="Remove date")
 
+    applied = commands.add_parser("applied", help="Set the application date")
+    applied.add_argument("job_id")
+    applied_value = applied.add_mutually_exclusive_group(required=True)
+    applied_value.add_argument("--date", help="Date in YYYY-MM-DD format")
+    applied_value.add_argument("--clear", action="store_true", help="Remove date")
+
     tag = commands.add_parser("tag", help="Add a tag to a job")
     tag.add_argument("job_id")
     tag.add_argument("tag")
@@ -108,6 +114,8 @@ def print_jobs(jobs: list[Job]) -> None:
             print(f"  Notes: {job.notes}")
         if job.deadline:
             print(f"  Deadline: {job.deadline}")
+        if job.applied_date:
+            print(f"  Applied: {job.applied_date}")
         if job.follow_up_date:
             print(f"  Follow up: {job.follow_up_date}")
         if job.tags:
@@ -164,6 +172,9 @@ def main() -> None:
         elif args.command == "follow-up":
             job = agent.update_follow_up(args.job_id, "" if args.clear else args.date)
             print(f"Follow-up for {job.id}: {job.follow_up_date or 'none'}")
+        elif args.command == "applied":
+            job = agent.update_application_date(args.job_id, "" if args.clear else args.date)
+            print(f"Application date for {job.id}: {job.applied_date or 'none'}")
         elif args.command == "tag":
             job = agent.add_tag(args.job_id, args.tag)
             print(f"Tags for {job.id}: {', '.join(job.tags)}")

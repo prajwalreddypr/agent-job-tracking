@@ -18,6 +18,7 @@ The template already supports:
 - tracking and filtering jobs by posting source;
 - saving recruiter names and email addresses;
 - scheduling follow-ups for applications;
+- recording when applications were submitted;
 - removing jobs that are no longer relevant;
 - exporting tracked jobs to CSV;
 - swapping in a real job-board API through a provider interface.
@@ -38,6 +39,7 @@ python -m job_agent score demo-001 --value 90
 python -m job_agent source demo-001 --name LinkedIn
 python -m job_agent contact demo-001 --name "Sam Recruiter" --email sam@example.com
 python -m job_agent follow-up demo-001 --date 2027-01-20
+python -m job_agent applied demo-001 --date 2027-01-05
 python -m job_agent list --follow-up-before 2027-01-31
 python -m job_agent list --sort-score
 python -m job_agent list --min-score 80
