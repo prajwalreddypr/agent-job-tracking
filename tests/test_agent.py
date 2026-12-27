@@ -168,6 +168,15 @@ class JobSearchAgentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "YYYY-MM-DD"):
             self.agent.update_follow_up("demo-002", "tomorrow")
 
+    def test_follow_up_command_parses_date_and_clear(self) -> None:
+        dated = build_parser().parse_args([
+            "follow-up", "demo-002", "--date", "2027-01-20"
+        ])
+        cleared = build_parser().parse_args(["follow-up", "demo-002", "--clear"])
+
+        self.assertEqual("2027-01-20", dated.date)
+        self.assertTrue(cleared.clear)
+
     def test_add_tag_persists_without_duplicates(self) -> None:
         self.agent.search_and_save("AI Engineer")
 
