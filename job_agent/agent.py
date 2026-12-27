@@ -169,6 +169,21 @@ class JobSearchAgent:
                 return job
         raise ValueError(f"Job not found: {job_id}")
 
+    def update_follow_up(self, job_id: str, follow_up_date: str) -> Job:
+        if follow_up_date:
+            try:
+                date.fromisoformat(follow_up_date)
+            except ValueError as error:
+                raise ValueError("Follow-up date must use YYYY-MM-DD format") from error
+
+        jobs = self.store.load()
+        for job in jobs:
+            if job.id == job_id:
+                job.follow_up_date = follow_up_date
+                self.store.save(jobs)
+                return job
+        raise ValueError(f"Job not found: {job_id}")
+
     def add_tag(self, job_id: str, tag: str) -> Job:
         tag = tag.strip()
         if not tag:

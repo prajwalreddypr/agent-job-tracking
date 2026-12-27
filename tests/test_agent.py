@@ -158,6 +158,16 @@ class JobSearchAgentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "YYYY-MM-DD"):
             self.agent.update_deadline("demo-002", "next week")
 
+    def test_update_follow_up_validates_and_persists_date(self) -> None:
+        self.agent.search_and_save("AI Engineer")
+
+        updated = self.agent.update_follow_up("demo-002", "2027-01-20")
+
+        self.assertEqual("2027-01-20", updated.follow_up_date)
+        self.assertEqual("2027-01-20", self.agent.list_jobs()[0].follow_up_date)
+        with self.assertRaisesRegex(ValueError, "YYYY-MM-DD"):
+            self.agent.update_follow_up("demo-002", "tomorrow")
+
     def test_add_tag_persists_without_duplicates(self) -> None:
         self.agent.search_and_save("AI Engineer")
 

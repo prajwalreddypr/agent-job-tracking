@@ -36,6 +36,7 @@ class Job:
     priority: JobPriority = JobPriority.MEDIUM
     match_score: int = 0
     deadline: str = ""
+    follow_up_date: str = ""
     tags: list[str] = field(default_factory=list)
     notes: str = ""
     created_at: str = field(
