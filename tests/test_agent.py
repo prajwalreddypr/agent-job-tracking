@@ -187,6 +187,16 @@ class JobSearchAgentTests(unittest.TestCase):
         self.assertEqual("2027-01-05", dated.date)
         self.assertTrue(cleared.clear)
 
+    def test_update_interview_validates_and_persists_schedule(self) -> None:
+        self.agent.search_and_save("AI Engineer")
+
+        updated = self.agent.update_interview("demo-002", "2027-02-01", " Video ")
+
+        self.assertEqual("2027-02-01", updated.interview_date)
+        self.assertEqual("Video", self.agent.list_jobs()[0].interview_format)
+        with self.assertRaisesRegex(ValueError, "YYYY-MM-DD"):
+            self.agent.update_interview("demo-002", "Monday")
+
     def test_follow_up_command_parses_date_and_clear(self) -> None:
         dated = build_parser().parse_args([
             "follow-up", "demo-002", "--date", "2027-01-20"

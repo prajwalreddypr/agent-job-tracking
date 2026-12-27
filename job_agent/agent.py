@@ -209,6 +209,24 @@ class JobSearchAgent:
                 return job
         raise ValueError(f"Job not found: {job_id}")
 
+    def update_interview(
+        self, job_id: str, interview_date: str, interview_format: str = ""
+    ) -> Job:
+        if interview_date:
+            try:
+                date.fromisoformat(interview_date)
+            except ValueError as error:
+                raise ValueError("Interview date must use YYYY-MM-DD format") from error
+
+        jobs = self.store.load()
+        for job in jobs:
+            if job.id == job_id:
+                job.interview_date = interview_date
+                job.interview_format = interview_format.strip()
+                self.store.save(jobs)
+                return job
+        raise ValueError(f"Job not found: {job_id}")
+
     def add_tag(self, job_id: str, tag: str) -> Job:
         tag = tag.strip()
         if not tag:

@@ -38,6 +38,8 @@ class Job:
     deadline: str = ""
     applied_date: str = ""
     follow_up_date: str = ""
+    interview_date: str = ""
+    interview_format: str = ""
     tags: list[str] = field(default_factory=list)
     notes: str = ""
     created_at: str = field(
