@@ -215,6 +215,13 @@ class JobSearchAgentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cannot be empty"):
             self.agent.update_salary("demo-002", "  ")
 
+    def test_salary_command_parses_range(self) -> None:
+        args = build_parser().parse_args([
+            "salary", "demo-002", "--range", "€70k-€85k"
+        ])
+
+        self.assertEqual("€70k-€85k", args.range)
+
     def test_follow_up_command_parses_date_and_clear(self) -> None:
         dated = build_parser().parse_args([
             "follow-up", "demo-002", "--date", "2027-01-20"

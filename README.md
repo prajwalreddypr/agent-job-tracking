@@ -20,6 +20,7 @@ The template already supports:
 - scheduling follow-ups for applications;
 - recording when applications were submitted;
 - scheduling interviews with their format;
+- recording compensation ranges;
 - removing jobs that are no longer relevant;
 - exporting tracked jobs to CSV;
 - swapping in a real job-board API through a provider interface.
@@ -42,6 +43,7 @@ python -m job_agent contact demo-001 --name "Sam Recruiter" --email sam@example.
 python -m job_agent follow-up demo-001 --date 2027-01-20
 python -m job_agent applied demo-001 --date 2027-01-05
 python -m job_agent interview demo-001 --date 2027-02-01 --format video
+python -m job_agent salary demo-001 --range "€70k-€85k"
 python -m job_agent list --interview-before 2027-02-15
 python -m job_agent list --follow-up-before 2027-01-31
 python -m job_agent list --sort-score
