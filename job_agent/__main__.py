@@ -86,6 +86,12 @@ def build_parser() -> argparse.ArgumentParser:
     salary.add_argument("job_id")
     salary.add_argument("--range", required=True, help="Salary or compensation range")
 
+    work_mode = commands.add_parser("work-mode", help="Set the work arrangement")
+    work_mode.add_argument("job_id")
+    work_mode.add_argument(
+        "--value", required=True, choices=["remote", "hybrid", "onsite"]
+    )
+
     tag = commands.add_parser("tag", help="Add a tag to a job")
     tag.add_argument("job_id")
     tag.add_argument("tag")
@@ -135,6 +141,8 @@ def print_jobs(jobs: list[Job]) -> None:
             print(f"  Interview: {job.interview_date}{suffix}")
         if job.salary_range:
             print(f"  Salary: {job.salary_range}")
+        if job.work_arrangement:
+            print(f"  Work mode: {job.work_arrangement}")
         if job.tags:
             print(f"  Tags: {', '.join(job.tags)}")
         if job.match_score:
@@ -200,6 +208,9 @@ def main() -> None:
             print_jobs([job])
         elif args.command == "salary":
             job = agent.update_salary(args.job_id, args.range)
+            print_jobs([job])
+        elif args.command == "work-mode":
+            job = agent.update_work_arrangement(args.job_id, args.value)
             print_jobs([job])
         elif args.command == "tag":
             job = agent.add_tag(args.job_id, args.tag)

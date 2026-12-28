@@ -232,6 +232,13 @@ class JobSearchAgentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "remote, hybrid, or onsite"):
             self.agent.update_work_arrangement("demo-002", "flexible")
 
+    def test_work_mode_command_parses_arrangement(self) -> None:
+        args = build_parser().parse_args([
+            "work-mode", "demo-002", "--value", "remote"
+        ])
+
+        self.assertEqual("remote", args.value)
+
     def test_follow_up_command_parses_date_and_clear(self) -> None:
         dated = build_parser().parse_args([
             "follow-up", "demo-002", "--date", "2027-01-20"
