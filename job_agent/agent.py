@@ -237,6 +237,19 @@ class JobSearchAgent:
                 return job
         raise ValueError(f"Job not found: {job_id}")
 
+    def update_salary(self, job_id: str, salary_range: str) -> Job:
+        salary_range = salary_range.strip()
+        if not salary_range:
+            raise ValueError("Salary range cannot be empty")
+
+        jobs = self.store.load()
+        for job in jobs:
+            if job.id == job_id:
+                job.salary_range = salary_range
+                self.store.save(jobs)
+                return job
+        raise ValueError(f"Job not found: {job_id}")
+
     def add_tag(self, job_id: str, tag: str) -> Job:
         tag = tag.strip()
         if not tag:

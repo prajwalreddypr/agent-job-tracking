@@ -205,6 +205,16 @@ class JobSearchAgentTests(unittest.TestCase):
         self.assertEqual("2027-02-01", args.date)
         self.assertEqual("video", args.format)
 
+    def test_update_salary_validates_and_persists(self) -> None:
+        self.agent.search_and_save("AI Engineer")
+
+        updated = self.agent.update_salary("demo-002", "  €70k-€85k  ")
+
+        self.assertEqual("€70k-€85k", updated.salary_range)
+        self.assertEqual("€70k-€85k", self.agent.list_jobs()[0].salary_range)
+        with self.assertRaisesRegex(ValueError, "cannot be empty"):
+            self.agent.update_salary("demo-002", "  ")
+
     def test_follow_up_command_parses_date_and_clear(self) -> None:
         dated = build_parser().parse_args([
             "follow-up", "demo-002", "--date", "2027-01-20"

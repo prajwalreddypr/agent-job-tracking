@@ -40,6 +40,7 @@ class Job:
     follow_up_date: str = ""
     interview_date: str = ""
     interview_format: str = ""
+    salary_range: str = ""
     tags: list[str] = field(default_factory=list)
     notes: str = ""
     created_at: str = field(
