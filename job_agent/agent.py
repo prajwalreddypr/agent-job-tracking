@@ -250,6 +250,19 @@ class JobSearchAgent:
                 return job
         raise ValueError(f"Job not found: {job_id}")
 
+    def update_work_arrangement(self, job_id: str, arrangement: str) -> Job:
+        arrangement = arrangement.strip().lower()
+        if arrangement not in {"remote", "hybrid", "onsite"}:
+            raise ValueError("Arrangement must be remote, hybrid, or onsite")
+
+        jobs = self.store.load()
+        for job in jobs:
+            if job.id == job_id:
+                job.work_arrangement = arrangement
+                self.store.save(jobs)
+                return job
+        raise ValueError(f"Job not found: {job_id}")
+
     def add_tag(self, job_id: str, tag: str) -> Job:
         tag = tag.strip()
         if not tag:

@@ -222,6 +222,16 @@ class JobSearchAgentTests(unittest.TestCase):
 
         self.assertEqual("€70k-€85k", args.range)
 
+    def test_update_work_arrangement_validates_and_persists(self) -> None:
+        self.agent.search_and_save("AI Engineer")
+
+        updated = self.agent.update_work_arrangement("demo-002", " Hybrid ")
+
+        self.assertEqual("hybrid", updated.work_arrangement)
+        self.assertEqual("hybrid", self.agent.list_jobs()[0].work_arrangement)
+        with self.assertRaisesRegex(ValueError, "remote, hybrid, or onsite"):
+            self.agent.update_work_arrangement("demo-002", "flexible")
+
     def test_follow_up_command_parses_date_and_clear(self) -> None:
         dated = build_parser().parse_args([
             "follow-up", "demo-002", "--date", "2027-01-20"

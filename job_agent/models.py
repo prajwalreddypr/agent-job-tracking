@@ -41,6 +41,7 @@ class Job:
     interview_date: str = ""
     interview_format: str = ""
     salary_range: str = ""
+    work_arrangement: str = ""
     tags: list[str] = field(default_factory=list)
     notes: str = ""
     created_at: str = field(
